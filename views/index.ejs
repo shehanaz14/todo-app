@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="wrapper">
+    <div class="todo-card">
+      <h1 class="title">📝 My To-Do List</h1>
+
+      <form action="/add" method="POST" class="add-form">
+        <input type="text" name="newTask" placeholder="Enter a new task..." required>
+        <button type="submit">＋ Add Task</button>
+      </form>
+
+      <ul class="task-list">
+        <% if (tasks.length === 0) { %>
+          <p class="empty-text">No tasks yet! Add something to get started 🌱</p>
+        <% } else { %>
+          <% tasks.forEach((task, index) => { %>
+            <li class="task-item <%= task.completed ? 'completed' : '' %>">
+              <div class="task-text">
+                <%= task.text %>
+              </div>
+              <div class="task-actions">
+                <form action="/complete" method="POST" style="display:inline;">
+                  <input type="hidden" name="index" value="<%= index %>">
+                  <button class="btn complete-btn" type="submit">
+                    <%= task.completed ? '↩ Undo' : '✔ Done' %>
+                  </button>
+                </form>
+                <form action="/delete" method="POST" style="display:inline;">
+                  <input type="hidden" name="index" value="<%= index %>">
+                  <button class="btn delete-btn" type="submit">🗑 Delete</button>
+                </form>
+              </div>
+            </li>
+          <% }) %>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

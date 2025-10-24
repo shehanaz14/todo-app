@@ -1,0 +1,144 @@
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #a1c4fd, #c2e9fb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.wrapper {
+  width: 100%;
+  max-width: 450px;
+  padding: 20px;
+}
+
+.todo-card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  padding: 30px;
+  transition: transform 0.3s ease;
+}
+
+.todo-card:hover {
+  transform: translateY(-3px);
+}
+
+.title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.8em;
+  font-weight: 600;
+}
+
+.add-form {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.add-form input {
+  flex: 1;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 1em;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.add-form input:focus {
+  border-color: #6a11cb;
+  box-shadow: 0 0 5px rgba(106, 17, 203, 0.3);
+}
+
+.add-form button {
+  margin-left: 10px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-form button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #5f0fff, #3b83f6);
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.empty-text {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+}
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f9fc;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.task-item:hover {
+  background: #eef3fa;
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.9em;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.complete-btn {
+  background: #00b894;
+  color: white;
+}
+
+.complete-btn:hover {
+  background: #009974;
+}
+
+.delete-btn {
+  background: #ff7675;
+  color: white;
+  margin-left: 5px;
+}
+
+.delete-btn:hover {
+  background: #e84118;
+}
+
+@media (max-width: 480px) {
+  .add-form {
+    flex-direction: column;
+  }
+  .add-form button {
+    margin: 10px 0 0 0;
+  }
+}
