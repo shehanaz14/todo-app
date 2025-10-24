@@ -1,5 +1,6 @@
 #TODO-APP
-On my way of learning mern stack  have built a To-do application using "Node js" and "Express js"
+
+**On my way of learning mern stack I have built a To-do application using "Node js" and "Express js"
 
 ## 🚀 Features
 
